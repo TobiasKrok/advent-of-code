@@ -9,7 +9,7 @@ import (
 )
 
 func main() {
-	file, err := os.Open("input.txt")
+	file, err := os.Open("day1/input.txt")
 
 	if err != nil {
 		panic(err)
@@ -50,8 +50,12 @@ func main() {
 		return kvs[i].v > kvs[j].v
 	})
 
-	fmt.Println(kvs[0].k * kvs[1].k * kvs[2].k)
+	mostCommon := kvs[0].k * kvs[1].k * kvs[2].k
 
-	// answer 64195560
+	fmt.Printf("part1: %d\n", mostCommon)
 
+	kvl := len(kvs)
+	leastCommon := kvs[kvl-1].k * kvs[kvl-2].k * kvs[kvl-3].k
+
+	fmt.Printf("part2: %d\n", leastCommon)
 }
